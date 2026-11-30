@@ -4,7 +4,7 @@
 
   // ===== CONFIG: Eli edits these (see SETUP.md) =====
   // Google Apps Script web-app URL (ends in /exec). Empty = test mode: signups save to this browser only.
-  var SHEET_ENDPOINT = '';
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyH4Ib_6m8-dVZpDsvX2oUtYWQHg4ZQr6QrRtHRZ5fBuTxcPIDOcg5oDTeCBZK_uM_Wqg/exec';
   // Ad tags: leave empty until Test A runs. Setting either one turns on the cookie notice.
   var META_PIXEL_ID = '';     // e.g. '123456789012345'
   var GOOGLE_ADS_ID = '';     // e.g. 'AW-123456789'
