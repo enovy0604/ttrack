@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ttrack · Know when a tool leaves the jobsite</title>
+<meta name="description" content="Ttrack puts a rugged Bluetooth tag on each tool and a cellular gateway on the truck or jobsite, built to alert you when a tool crosses the line, even after hours. Any brand. Join the waitlist.">
+<meta name="theme-color" content="#2B2F33">
+<link rel="canonical" href="https://enovy0604.github.io/ttrack/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ttrack">
+<meta property="og:title" content="Ttrack · Know when a tool leaves the jobsite. Any brand.">
+<meta property="og:description" content="Brand-neutral tool tags plus a gateway that watches the site after the crew goes home. Now building with Wisconsin and Minnesota contractors. Join the waitlist.">
+<meta property="og:url" content="https://enovy0604.github.io/ttrack/">
+<meta property="og:image" content="https://enovy0604.github.io/ttrack/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An orange Ttrack tag and a graphite gateway inside a geofence ring">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://enovy0604.github.io/ttrack/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#waitlist">Skip to the waitlist form</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="logo" href="#top" aria-label="Ttrack home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="5" fill="#FF6A13"/><circle cx="23" cy="12" r="2" fill="#2B2F33"/><path d="M9 13h8M13 13v8" stroke="#2B2F33" stroke-width="3" stroke-linecap="round"/></svg><span>Ttrack</span></a>
+    <a class="btn btn-sm" href="#waitlist">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Tool tracking for contractors · in development</p>
+        <h1 id="headline">Know the second a tool leaves the jobsite. Any brand.</h1>
+        <p class="lede">Ttrack puts a rugged Bluetooth tag on each tool and a cellular gateway on the truck or jobsite, and is built to alert you when a tool crosses the line, even after the crew goes home. Now building with Wisconsin and Minnesota contractors.</p>
+        <div class="cta-row">
+          <a class="btn" href="#waitlist">Join the waitlist</a>
+          <a class="btn btn-ghost" href="#demo">See how it works</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 300 240" aria-hidden="true">
+        <circle cx="150" cy="120" r="100" fill="none" stroke="#FF6A13" stroke-width="3" stroke-dasharray="8 7"/>
+        <circle cx="150" cy="120" r="60" fill="#FF6A13" opacity=".08"/>
+        <rect x="118" y="98" width="64" height="44" rx="8" fill="#41474D"/>
+        <rect x="114" y="94" width="14" height="14" rx="4" fill="#FF6A13"/><rect x="172" y="94" width="14" height="14" rx="4" fill="#FF6A13"/>
+        <rect x="114" y="132" width="14" height="14" rx="4" fill="#FF6A13"/><rect x="172" y="132" width="14" height="14" rx="4" fill="#FF6A13"/>
+        <rect x="134" y="124" width="32" height="5" rx="2.5" fill="#1E9E5A"/>
+        <path d="M150 98v-14" stroke="#A3ACB4" stroke-width="3"/><circle cx="150" cy="82" r="5" fill="#A3ACB4"/>
+        <g fill="#FF6A13"><rect x="70" y="70" width="24" height="16" rx="4"/><rect x="200" y="160" width="24" height="16" rx="4"/><rect x="88" y="168" width="24" height="16" rx="4"/></g>
+        <g><rect x="248" y="40" width="24" height="16" rx="4" fill="#FF6A13"/><circle cx="260" cy="48" r="17" fill="none" stroke="#FF5C4D" stroke-width="2.5"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2. Demo -->
+  <section id="demo" class="section">
+    <div class="wrap">
+      <h2>Walk a tool off site</h2>
+      <p class="sub">Drag a tool out of the ring, or press the button. Flip to <strong>After hours</strong> to see that the alert doesn't need anyone's phone.</p>
+      <div class="demo">
+        <div class="demo-controls">
+          <div class="seg" role="group" aria-label="Time of day">
+            <button type="button" id="mode-day" aria-pressed="true">Crew on site</button>
+            <button type="button" id="mode-night" aria-pressed="false">After hours</button>
+          </div>
+          <button type="button" class="btn" id="walk-btn">⚠ Walk a tool off site</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+        </div>
+        <div class="demo-stage">
+          <div class="push" id="push" aria-live="assertive" aria-atomic="true"></div>
+          <svg id="map" viewBox="0 0 360 340" role="group" aria-label="Concept map of the Oak St. jobsite. Each tool is a button: use arrow keys to move it, hold Shift to move faster.">
+            <rect class="lot" x="0" y="0" width="360" height="340"/>
+            <path class="road" d="M0 318h360"/>
+            <text class="street" x="12" y="312">Oak St.</text>
+            <rect class="bldg" x="230" y="60" width="70" height="50" rx="3"/>
+            <text class="maplabel" x="265" y="89" text-anchor="middle">New build</text>
+            <circle id="fence" class="fence" cx="180" cy="170" r="120"/>
+            <text class="maplabel fence-label" x="180" y="42" text-anchor="middle">Geofence · Oak St. jobsite</text>
+            <g class="gateway" transform="translate(180 170)">
+              <rect x="-26" y="-17" width="52" height="34" rx="6" fill="#41474D"/>
+              <rect x="-29" y="-20" width="11" height="11" rx="3" fill="#FF6A13"/><rect x="18" y="-20" width="11" height="11" rx="3" fill="#FF6A13"/>
+              <rect x="-29" y="9" width="11" height="11" rx="3" fill="#FF6A13"/><rect x="18" y="9" width="11" height="11" rx="3" fill="#FF6A13"/>
+              <rect class="gw-light" x="-12" y="5" width="24" height="4" rx="2"/>
+              <circle class="gw-pulse" r="30"/>
+              <text class="maplabel" y="34" text-anchor="middle">Gateway (gang box)</text>
+            </g>
+            <g class="crew">
+              <g transform="translate(75 150)"><circle r="6" /><rect x="-6" y="7" width="12" height="14" rx="4"/><rect class="phone" x="6" y="6" width="6" height="10" rx="1.5"/></g>
+              <g transform="translate(285 215)"><circle r="6" /><rect x="-6" y="7" width="12" height="14" rx="4"/><rect class="phone" x="6" y="6" width="6" height="10" rx="1.5"/></g>
+              <g transform="translate(135 78)"><circle r="6" /><rect x="-6" y="7" width="12" height="14" rx="4"/><rect class="phone" x="6" y="6" width="6" height="10" rx="1.5"/></g>
+            </g>
+            <g id="tools"></g>
+          </svg>
+        </div>
+        <p class="demo-status" id="demo-status">Crew on site. Their phones are nearby, and so is the gateway.</p>
+        <h3 class="alerts-h">Alerts</h3>
+        <ul class="alerts" id="alerts"><li class="muted">No alerts yet. All tools inside the fence.</li></ul>
+        <p class="caption">Concept demo. Product in development. Times, names and the map are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How it works -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="44" height="26" rx="7" fill="#FF6A13"/><circle cx="45" cy="28" r="3" fill="#2B2F33"/></svg>
+          <h3>Tag it</h3><p>Stick a rugged orange tag on each tool. Pairing in about a minute is our design target.</p></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="#FF6A13" stroke-width="4" stroke-dasharray="7 5"/><rect x="24" y="26" width="16" height="12" rx="3" fill="#2B2F33"/></svg>
+          <h3>Fence it</h3><p>Draw a geofence around the jobsite, or let the fence ride with the truck (planned).</p></li>
+        <li><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6" fill="#2B2F33"/><rect x="22" y="16" width="20" height="12" rx="3" fill="#D93025"/></svg>
+          <h3>Get the alert</h3><p>A push notification with the tool, the time and its last location.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 + 5. Mixed fleet, after hours -->
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>Built for mixed fleets</h2>
+        <p>Your fleet isn't one color. Ttrack tags any brand and shows them all in one place: Milwaukee, DeWalt, Hilti, Makita, Bosch and the rest, on one screen with one login.</p>
+      </div>
+      <div class="dark-card">
+        <h2>After hours is when it matters</h2>
+        <p>Most brand apps find tools through phones running their app. When the crew heads home, so do the phones. Ttrack brings its own gateway, so the site is still watched at 2 AM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Beyond theft -->
+  <section class="section alt">
+    <div class="wrap">
+      <h2>Beyond theft <span class="tag-planned">Planned</span></h2>
+      <ul class="cards">
+        <li><h3>Idle tools</h3><p>Utilization reports that show what's sitting unused, and where.</p></li>
+        <li><h3>Wrong-site finds</h3><p>Spot the tool on the other site before you rent or re-buy a duplicate.</p></li>
+        <li><h3>Loss log</h3><p>Timestamps and last location in one record, ready for your insurance claim.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Calculator -->
+  <section id="calc" class="section">
+    <div class="wrap">
+      <h2>What do lost tools cost you?</h2>
+      <p class="sub">Plug in your own numbers. Nothing here is an industry average.</p>
+      <form class="calc" id="calc-form" onsubmit="return false">
+        <label>Crews or trucks<input type="number" inputmode="numeric" min="0" step="1" id="calc-crews" placeholder="e.g. 4"></label>
+        <label>Average tool value ($)<input type="number" inputmode="decimal" min="0" step="1" id="calc-value" placeholder="e.g. 300"></label>
+        <label>Tools lost, misplaced or re-bought per month<input type="number" inputmode="decimal" min="0" step="0.5" id="calc-lost" placeholder="e.g. 2"></label>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <p id="calc-result">Fill in the numbers to see your estimate.</p>
+        <p class="small">Ttrack is being built to cut this. <a href="#waitlist">Join the waitlist to pilot it.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Pilot -->
+  <section id="pilot" class="section pilot">
+    <div class="wrap">
+      <h2>Founding pilot</h2>
+      <p>We're picking a small number of contractors to pilot Ttrack on a real jobsite. Pilot crews get setup help, shape the product and get first access.</p>
+      <a class="btn" href="#waitlist" id="pilot-btn">Apply for a pilot spot</a>
+    </div>
+  </section>
+
+  <!-- Waitlist form -->
+  <section id="waitlist" class="section form-section" tabindex="-1">
+    <div class="wrap narrow">
+      <h2 id="form-title">Join the waitlist</h2>
+      <p class="sub" id="form-sub">About 20 seconds. The waitlist gets first access.</p>
+
+      <form id="step1" novalidate>
+        <div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-note"><p class="note" id="email-note" aria-live="polite"></p></div>
+        <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" required></div>
+        <div class="field"><label for="role">Your role</label>
+          <select id="role" name="role" required>
+            <option value="">Choose one</option>
+            <option>Equipment / tool-crib manager</option>
+            <option>Owner / executive</option>
+            <option>Operations manager</option>
+            <option>Project manager / superintendent</option>
+            <option>Foreman</option>
+            <option>Field worker / apprentice</option>
+            <option>Other</option>
+          </select></div>
+        <div class="field"><label for="field_workers">Field workers at your company</label>
+          <select id="field_workers" name="field_workers" required>
+            <option value="">Choose one</option>
+            <option>1–9</option><option>10–29</option><option>30–99</option><option>100–249</option><option>250+</option>
+          </select></div>
+        <fieldset class="field"><legend>State</legend>
+          <div class="pills">
+            <label><input type="radio" name="state" value="WI" required> WI</label>
+            <label><input type="radio" name="state" value="MN"> MN</label>
+            <label><input type="radio" name="state" value="Other"> Other</label>
+          </div></fieldset>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" name="consent_updates" id="consent_updates"> Email me Ttrack updates. Unsubscribe anytime. <a href="privacy.html">Privacy policy</a></label>
+        <p class="error" id="step1-error" role="alert"></p>
+        <button class="btn btn-block" type="submit">Join the waitlist</button>
+      </form>
+
+      <div id="thanks" hidden>
+        <div class="done" tabindex="-1" id="thanks-head">
+          <h3>You're on the list, <span id="thanks-name"></span>.</h3>
+          <p>We'll email you when there's something to try. No spam.</p>
+        </div>
+
+        <div class="share-box boss" id="boss-box" hidden>
+          <h3>Thanks! Want to send this to whoever handles tools at your company?</h3>
+          <p>Your tool-crib lead, equipment manager or owner is who we need to talk to.</p>
+          <div class="share-actions">
+            <button type="button" class="btn" id="boss-share">Send to my boss</button>
+            <a class="btn btn-ghost" id="boss-email" href="#">Email it</a>
+          </div>
+        </div>
+
+        <div class="share-box">
+          <h3>Know an equipment manager? Send them this.</h3>
+          <div class="copy-row"><label class="sr" for="ref-link">Your referral link</label><input id="ref-link" readonly><button type="button" class="btn btn-sm" id="copy-btn">Copy</button></div>
+          <p class="note" id="copy-note" aria-live="polite"></p>
+        </div>
+
+        <form id="step2" novalidate>
+          <h3>Help us build the right thing <span class="muted">(optional)</span></h3>
+          <div class="field"><label for="tool_count">Roughly how many power tools and equipment items does the company own?</label>
+            <select id="tool_count" name="tool_count"><option value="">Choose one</option><option>&lt;50</option><option>50–199</option><option>200–499</option><option>500+</option></select></div>
+          <fieldset class="field"><legend>Brands in the fleet</legend><div class="pills">
+            <label><input type="checkbox" name="brands" value="Milwaukee"> Milwaukee</label>
+            <label><input type="checkbox" name="brands" value="DeWalt"> DeWalt</label>
+            <label><input type="checkbox" name="brands" value="Hilti"> Hilti</label>
+            <label><input type="checkbox" name="brands" value="Makita"> Makita</label>
+            <label><input type="checkbox" name="brands" value="Bosch"> Bosch</label>
+            <label><input type="checkbox" name="brands" value="Other"> Other</label></div></fieldset>
+          <fieldset class="field"><legend>Union signatory contractor?</legend><div class="pills">
+            <label><input type="radio" name="union_signatory" value="Yes"> Yes</label>
+            <label><input type="radio" name="union_signatory" value="No"> No</label>
+            <label><input type="radio" name="union_signatory" value="Not sure"> Not sure</label></div></fieldset>
+          <fieldset class="field"><legend>Biggest headache</legend><div class="stack">
+            <label><input type="checkbox" name="headaches" value="Theft from jobsites"> Theft from jobsites</label>
+            <label><input type="checkbox" name="headaches" value="Tools left on the wrong site"> Tools left on the wrong site</label>
+            <label><input type="checkbox" name="headaches" value="Renting or re-buying tools we already own"> Renting or re-buying tools we already own</label>
+            <label><input type="checkbox" name="headaches" value="Inventory counts / sign-out sheets"> Inventory counts / sign-out sheets</label>
+            <label><input type="checkbox" name="headaches" value="Getting tools back from crews"> Getting tools back from crews</label></div></fieldset>
+          <div class="field"><label for="annual_loss">Roughly what does replacing lost or stolen tools cost per year?</label>
+            <select id="annual_loss" name="annual_loss"><option value="">Choose one</option><option>&lt;$1K</option><option>$1–5K</option><option>$5–20K</option><option>$20K+</option><option>Don't know</option></select></div>
+          <fieldset class="field"><legend>What do you use today?</legend><div class="pills">
+            <label><input type="checkbox" name="current_tracking" value="Nothing / paper"> Nothing / paper</label>
+            <label><input type="checkbox" name="current_tracking" value="Spreadsheet"> Spreadsheet</label>
+            <label><input type="checkbox" name="current_tracking" value="ONE-KEY"> ONE-KEY</label>
+            <label><input type="checkbox" name="current_tracking" value="DeWalt Tool Connect"> DeWalt Tool Connect</label>
+            <label><input type="checkbox" name="current_tracking" value="Hilti ON!Track"> Hilti ON!Track</label>
+            <label><input type="checkbox" name="current_tracking" value="Other"> Other</label></div></fieldset>
+          <fieldset class="field"><legend>Interested in a founding pilot?</legend><div class="pills">
+            <label><input type="radio" name="pilot_interest" value="Yes"> Yes</label>
+            <label><input type="radio" name="pilot_interest" value="Maybe"> Maybe</label>
+            <label><input type="radio" name="pilot_interest" value="No"> No</label></div></fieldset>
+
+          <div id="pilot-fields" class="pilot-fields" hidden>
+            <h4>Pilot application</h4>
+            <div class="row2">
+              <div class="field"><label for="jobsites">Active jobsites</label><input id="jobsites" name="jobsites" type="number" inputmode="numeric" min="0"></div>
+              <div class="field"><label for="trucks">Trucks / trailers</label><input id="trucks" name="trucks" type="number" inputmode="numeric" min="0"></div>
+            </div>
+            <div class="field"><label for="phone">Phone <span class="muted">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="best_time">Best time to talk</label>
+              <select id="best_time" name="best_time"><option value="">Choose one</option><option>Early morning (before 8)</option><option>Morning</option><option>Midday</option><option>Afternoon</option><option>After 4 PM</option></select></div>
+            <label class="check"><input type="checkbox" name="ok_walkthrough_call" id="ok_walkthrough_call"> I'm open to a 30-minute walkthrough call.</label>
+          </div>
+          <p class="error" id="step2-error" role="alert"></p>
+          <button class="btn btn-block" type="submit">Send answers</button>
+        </form>
+
+        <div class="done" id="step2-done" hidden tabindex="-1">
+          <h3 id="step2-done-title">Thanks, that helps a lot.</h3>
+          <p id="step2-done-text">We read every answer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="section alt">
+    <div class="wrap narrow">
+      <h2>FAQ</h2>
+      <details><summary>Is this available now?</summary><p>No. We're building it, and the waitlist gets first access.</p></details>
+      <details><summary>Does it work with my brand?</summary><p>Yes. The tags are brand-neutral. They stick on any tool.</p></details>
+      <details><summary>Who tags all the tools?</summary><p>Fast pairing is a design goal. Pilot crews get setup help from us.</p></details>
+      <details><summary>Will my crew feel watched?</summary><p>Ttrack tracks tools, not people.</p></details>
+      <details><summary>Do I need a subscription?</summary><p>Pricing isn't final, and we're asking pilot crews what works for them.</p></details>
+      <details><summary>Who's behind this?</summary><p>A UWEC student founder team in Eau Claire, WI.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Ttrack is a student venture at the University of Wisconsin–Eau Claire.</p>
+    <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="privacy.html">Privacy policy</a><span id="cookie-link-wrap" hidden> · <button type="button" class="linkbtn" id="cookie-link">Cookie settings</button></span> · © 2026 Ttrack</p>
+  </div>
+</footer>
+
+<div class="consent" id="consent" hidden role="dialog" aria-labelledby="consent-title">
+  <p id="consent-title"><strong>Cookies for ad measurement</strong></p>
+  <p>With your OK we use Meta and Google ad cookies to see which ads bring people here. The site works the same either way. <a href="privacy.html">Details</a></p>
+  <div class="share-actions"><button type="button" class="btn btn-sm" id="consent-yes">Allow</button><button type="button" class="btn btn-ghost btn-sm" id="consent-no">No thanks</button></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
