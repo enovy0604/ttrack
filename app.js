@@ -117,15 +117,6 @@
   ['calc-crews', 'calc-value', 'calc-lost'].forEach(function (id) { $(id).addEventListener('input', renderCalc); });
 
   // ---------- step 1 ----------
-  var pilotIntent = false;
-  function setPilotIntent() {
-    pilotIntent = true;
-    $('form-title').textContent = 'Apply for a founding pilot';
-    $('form-sub').textContent = 'Start with the basics (about 20 seconds), then tell us about your sites.';
-  }
-  $('pilot-btn').addEventListener('click', setPilotIntent);
-  if (location.hash === '#apply') { setPilotIntent(); $('waitlist').scrollIntoView(); }
-
   $('email').addEventListener('input', function () {
     $('email-note').textContent = FREE_MAIL.test(this.value.trim())
       ? "Looks like a personal email. That's fine. A work email helps us reach the right person." : '';
@@ -170,7 +161,6 @@
     p.state = state;
     p.qualified = p.role_group === 'buyer' && QUALIFIED_SIZES.indexOf(size) >= 0 ? 'yes' : 'no';
     p.consent_updates = f.consent_updates.checked ? 'yes' : 'no';
-    p.pilot_intent = pilotIntent ? 'yes' : 'no';
 
     sending = true; btn.disabled = true; btn.textContent = 'Saving…';
     send(p).then(function () {
@@ -184,7 +174,7 @@
   });
 
   function refLink() { return location.origin + location.pathname + '?ref=' + refCode; }
-  var SHARE_TEXT = "Saw this tool-tracking startup out of Eau Claire. It tags any brand of tool and is built to alert you when one leaves the jobsite, even after hours. They're looking for contractors to pilot it:";
+  var SHARE_TEXT = "Saw this tool-tracking startup out of Eau Claire. It tags any brand of tool and is built to alert you when one leaves the jobsite, even after hours. Here's the waitlist:";
 
   function showThanks(name, role) {
     step1.hidden = true;
@@ -196,10 +186,6 @@
     $('boss-box').hidden = !isField;
     $('boss-email').href = 'mailto:?subject=' + encodeURIComponent('Tool tracking for our jobsites?') +
       '&body=' + encodeURIComponent(SHARE_TEXT + '\n\n' + refLink());
-    if (pilotIntent) {
-      step2.querySelector('input[name="pilot_interest"][value="Yes"]').checked = true;
-      togglePilot();
-    }
     $('thanks-head').focus();
   }
 
@@ -218,15 +204,7 @@
     } else { input.select(); try { document.execCommand('copy'); done(); } catch (e) { /* user can copy manually */ } }
   });
 
-  // ---------- step 2 + pilot ----------
-  function togglePilot() {
-    var v = selected(step2, 'pilot_interest')[0];
-    $('pilot-fields').hidden = !(v === 'Yes' || v === 'Maybe');
-  }
-  Array.prototype.forEach.call(step2.querySelectorAll('input[name="pilot_interest"]'), function (r) {
-    r.addEventListener('change', togglePilot);
-  });
-
+  // ---------- step 2 ----------
   step2.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sending) return;
@@ -238,36 +216,20 @@
     p.headaches = selected(step2, 'headaches').join('; ');
     p.annual_loss = f.annual_loss.value;
     p.current_tracking = selected(step2, 'current_tracking').join('; ');
-    p.pilot_interest = selected(step2, 'pilot_interest')[0] || '';
-    var answered = ['tool_count', 'brands', 'union_signatory', 'headaches', 'annual_loss', 'current_tracking', 'pilot_interest']
+    var answered = ['tool_count', 'brands', 'union_signatory', 'headaches', 'annual_loss', 'current_tracking']
       .some(function (k) { return p[k]; });
     if (!answered) { $('step2-error').textContent = 'Pick at least one answer, or skip this part.'; return; }
     $('step2-error').textContent = '';
 
-    var isPilot = p.pilot_interest === 'Yes' || p.pilot_interest === 'Maybe';
-    var pilot = null;
-    if (isPilot) {
-      pilot = base('pilot');
-      pilot.pilot_interest = p.pilot_interest;
-      pilot.jobsites = f.jobsites.value;
-      pilot.trucks = f.trucks.value;
-      pilot.phone = f.phone.value.trim().slice(0, 40);
-      pilot.best_time = f.best_time.value;
-      pilot.ok_walkthrough_call = f.ok_walkthrough_call.checked ? 'yes' : 'no';
-    }
     var btn = step2.querySelector('button[type="submit"]');
     sending = true; btn.disabled = true; btn.textContent = 'Saving…';
-    send(p).then(function () { return pilot && send(pilot); }).then(function () {
+    send(p).then(function () {
       step2.hidden = true;
       $('step2-done').hidden = false;
-      if (isPilot) {
-        $('step2-done-title').textContent = 'Pilot application received.';
-        $('step2-done-text').textContent = "Thanks. We'll reach out about next steps.";
-      }
       $('step2-done').focus();
     }).catch(function (err) {
       console.error('[Ttrack] send failed', err);
-      saveLocal(p); if (pilot) saveLocal(pilot);
+      saveLocal(p);
       $('step2-error').textContent = "We couldn't save that. Check your connection and try again.";
     }).then(function () { sending = false; btn.disabled = false; btn.textContent = 'Send answers'; });
   });

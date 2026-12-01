@@ -132,8 +132,6 @@ p { margin: 0 0 1em; }
 .calc-out a { color: var(--orange); }
 #calc-result { font: 800 1.4rem/1.2 var(--head); font-stretch: 85%; }
 
-.pilot { background: var(--orange); }
-.pilot .btn { background: var(--graphite); border-color: var(--graphite); color: #fff; }
 
 /* forms */
 input, select { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid #8C8579; border-radius: 8px; background: #fff; color: var(--graphite); font: inherit; }
@@ -164,8 +162,6 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--re
 .copy-row { display: flex; gap: 8px; }
 .copy-row input { font-size: .9rem; }
 #step2 { border-top: 1px solid var(--line); padding-top: 20px; }
-.pilot-fields { border: 2px solid var(--graphite); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-.pilot-fields h4 { margin: 0 0 12px; font-family: var(--head); font-size: 1.15rem; }
 
 details { border-bottom: 1px solid var(--line); padding: 4px 0; }
 summary { cursor: pointer; font-weight: 700; padding: 12px 0; min-height: 44px; }
