@@ -373,8 +373,15 @@
       ? 'After hours. No phones on site. The gateway is still listening.'
       : 'Crew on site. Their phones are nearby, and so is the gateway.';
   }
-  // activation test: count link opens (no personal data; joins to a later signup by signup_id)
-  send(base('visit'));
+  // activation test: count link opens (no personal data; joins to a later signup by signup_id).
+  // Logged on the first real input, not on load: email security scanners open links but never touch the page.
+  // No 'scroll' here because landing on #demo scrolls the page by itself.
+  var HUMAN_EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+  function logVisit() {
+    HUMAN_EVENTS.forEach(function (ev) { removeEventListener(ev, logVisit, true); });
+    send(base('visit'));
+  }
+  HUMAN_EVENTS.forEach(function (ev) { addEventListener(ev, logVisit, { capture: true, passive: true }); });
 
   $('mode-day').addEventListener('click', function () { setMode(false); });
   $('mode-night').addEventListener('click', function () { setMode(true); });
